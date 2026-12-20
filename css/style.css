@@ -462,4 +462,20 @@ body.no-scroll { overflow: hidden; }
   .about__seeking .dot { display: inline-block; margin-right: .5rem; vertical-align: middle; }
   .about__seeking strong { display: block; margin-top: .3rem; }
   .nav__links .btn--small { font-size: 1.2rem; padding: .6em 1.8em; }
+
+  .nav__logo img { height: 68px; transition: height .35s var(--ease); }
+  .nav.is-scrolled .nav__logo img { height: 44px; }
+
+  .hero { padding-bottom: 12rem; }
+  .hero__content { width: 100%; }
+  .hero__promos { flex-direction: row; gap: .5rem; margin-bottom: 1rem; width: 100%; }
+  .hero__play { flex: 1 1 0; min-width: 0; gap: .45rem; padding: .35rem .6rem .35rem .4rem; }
+  .hero__play-icon { width: 28px; height: 22px; font-size: .62rem; flex: none; }
+  .hero__play-text strong { font-size: .68rem; line-height: 1.2; }
+  .hero__play-text small { display: none; }
+  .hero .eyebrow { font-size: .6rem; margin-bottom: .5rem; }
+  .hero__title { font-size: 2.2rem; margin-bottom: .7rem; }
+  .hero__lead { font-size: .8rem; line-height: 1.55; margin-bottom: 1.1rem; }
+  .hero__actions { gap: .6rem; }
+  .hero__actions .btn { font-size: .76rem; padding: .6em 1.3em; }
 }
