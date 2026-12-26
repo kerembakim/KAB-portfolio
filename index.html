@@ -5,255 +5,148 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kerem Ata Bakim | 3D Artist &amp; Game Designer</title>
   <meta name="description" content="Portfolio of Kerem Ata Bakim, 3D modeler, animation artist and game designer. Blender, ZBrush, Substance Painter, Unreal Engine 5." />
+  <meta name="theme-color" content="#22366e" />
 
-  <meta property="og:title" content="Kerem Ata Bakim | 3D Artist & Game Designer" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kerematabakim.com/" />
+  <meta property="og:title" content="Kerem Ata Bakim | 3D Artist &amp; Game Designer" />
   <meta property="og:description" content="3D modeling, game assets and design portfolio." />
-  <meta property="og:image" content="assets/works/viking-axe/viking-axe4.jpg" />
+  <meta property="og:image" content="https://kerematabakim.com/assets/works/viking-axe/viking-axe4.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/png" href="assets/brand/logo.png" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preload" href="assets/fonts/CodeNext-ExtraBold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css?v=7" />
 </head>
-<body>
+<body class="is-loading">
 
-  <header class="nav" id="nav">
-    <a href="#top" class="nav__logo" aria-label="Kerem Ata Bakim, home"><img src="assets/brand/logo.png" alt="KAB" /></a>
-    <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span>
-    </button>
-    <nav class="nav__links" id="navLinks">
-      <a href="#games" class="nav__play">▶ Play Demo</a>
-      <a href="#work">3D Design</a>
-      <a href="#games">Personals</a>
-      <a href="#design">2D Design</a>
-      <a href="#about" class="btn btn--small">CV</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+  <div id="home">
+    <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+    <canvas id="ring" aria-hidden="true"></canvas>
 
-  <main id="top">
+    <header class="top">
+      <a href="#" class="top__id">
+        <img src="assets/brand/logo.png" alt="" width="817" height="542" />
+        <h1>Kerem Ata Bakim<span><i>3D Artist -</i> <i>Game, Logo, Web &amp; Brand Designer</i></span></h1>
+      </a>
+      <nav class="tabs" aria-label="Sections">
+        <a href="#3d">3D Work</a>
+        <a href="#games">Games</a>
+        <a href="#2d">2D Design</a>
+      </nav>
+      <nav class="top__nav" aria-label="Main">
+        <a href="#index">All work</a>
+        <a href="#play">Play demo</a>
+        <a href="#about" class="hop">About &amp; CV</a>
+      </nav>
+    </header>
 
-    <section class="hero">
-      <div class="hero__slides" id="heroSlides">
-        <div class="hero__bg is-active" style="background-image:url('assets/works/scifi/scifi3.jpg')"></div>
+    <main class="caption">
+      <div class="caption__row">
+        <button class="arrow" id="prev" aria-label="Previous project">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6" /></svg>
+        </button>
+        <h2><button id="capTitle" aria-live="polite"></button></h2>
+        <button class="arrow" id="next" aria-label="Next project">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+        </button>
       </div>
-      <div class="hero__shade"></div>
-      <div class="hero__content">
-        <div class="hero__promos">
-        <a href="#games" class="hero__play" id="heroPlay">
-          <span class="hero__play-icon" aria-hidden="true">▶</span>
-          <span class="hero__play-text"><strong>Play my game demo</strong><small>Roll That! · right in your browser</small></span>
-        </a>
-        <a href="#hollow-heart" class="hero__play hero__play--white" id="heroWatch">
-          <span class="hero__play-icon" aria-hidden="true">▶</span>
-          <span class="hero__play-text"><strong>Watch Hollow Heart</strong><small>Prototype video · team project</small></span>
-        </a>
-        </div>
-        <p class="eyebrow">3D Modeler · Animation Artist · Game Designer</p>
-        <h1 class="hero__title">Kerem Ata<br />Bakim</h1>
-        <p class="hero__lead">
-          I build game-ready 3D assets, characters and worlds,
-          from the first sculpt to the final render.
-        </p>
-        <div class="hero__actions">
-          <a href="#work" class="btn">View my work</a>
-          <a href="#contact" class="btn btn--ghost">Get in touch</a>
-        </div>
-      </div>
-      <button class="hero__caption" id="heroCaption" aria-label="Open this project"><small>Now showing</small><span></span></button>
-      <a href="#work" class="hero__more">Swipe For More</a>
-      <a href="#work" class="hero__scroll" aria-label="Scroll down"></a>
-    </section>
-
-    <section class="section" id="work">
-      <div class="section__head">
-        <p class="eyebrow">Portfolio</p>
-        <h2 class="section__title">3D Work</h2>
-        <p class="section__sub">Click a project to see renders, viewport wireframes and UV layouts.</p>
-      </div>
-      <div class="filters" id="filters" role="tablist"></div>
-      <div class="grid" id="grid"></div>
-    </section>
-
-    <section class="section" id="games">
-      <div class="section__head">
-        <p class="eyebrow">Game Design</p>
-        <h2 class="section__title">Personal Projects</h2>
-        <p class="section__sub">Games I design and build. Play one right here in your browser.</p>
-      </div>
-
-      <article class="game">
-        <div class="game__player" id="gamePlayer">
-          <button class="game__start" id="gameStart" aria-label="Play Roll That! demo">
-            <img src="assets/games/roll-that-cover.jpg" alt="Roll That! title screen" />
-            <span class="game__rights">All rights to this game are reserved by Kerem Ata Bakim, sole proprietorship.</span>
-            <span class="game__play"><span class="game__play-icon">▶</span> Play Demo</span>
-            <span class="game__size">~40 MB · loads in a few seconds</span>
-          </button>
-        </div>
-
-        <div class="game__info">
-          <p class="game__badge"><span class="dot"></span> In development · Demo</p>
-          <h3 class="game__title">Roll That! - Demo</h3>
-          <p class="game__tagline">An Arcane Tavern Crawl</p>
-          <p>
-            A pixel-art tavern game where you roll the dice, collect runes and take on bosses
-            layer by layer. Designed and developed by me in Godot. This is an early demo
-            of a game I'm still building.
-          </p>
-          <ul class="tags tags--small">
-            <li>Godot 4</li><li>GDScript</li><li>Game Design</li><li>Pixel Art</li>
-          </ul>
-          <div class="game__actions">
-            <button class="btn btn--ghost btn--small" id="gameFullscreen" disabled>⛶ Fullscreen</button>
-          </div>
-          <p class="game__hint">Best played on desktop with a mouse.<br />© Kerem Ata Bakim. This demo may not be downloaded, copied or redistributed.</p>
-        </div>
-      </article>
-
-      <p class="games__more">Want to see my older game jam games? You can find my itch.io page in the <a href="#about">About</a> section.</p>
-
-      <article class="game game--video" id="hollow-heart">
-        <div class="game__player" id="hhPlayer">
-          <video id="hhVideo" src="assets/video/hollow-heart.mp4" poster="assets/video/hollow-heart-poster.jpg"
-                 preload="none" playsinline controls></video>
-          <button class="game__start" id="hhStart" aria-label="Watch the Hollow Heart prototype video">
-            <img src="assets/video/hollow-heart-poster.jpg" alt="Hollow Heart title screen" />
-            <span class="game__play"><span class="game__play-icon">▶</span> Watch Video</span>
-            <span class="game__size">Prototype · mechanics · overview · 3 min</span>
-          </button>
-        </div>
-
-        <div class="game__info">
-          <p class="game__badge"><span class="dot"></span> In development · Prototype</p>
-          <h3 class="game__title">Hollow Heart</h3>
-          <p class="game__tagline">A team project with Çağan Meriç</p>
-          <p>
-            A dark third-person action game set in a city under a blood-red sky, developed
-            together with my friend Çağan Meriç. Everything in it is our own work, from the
-            characters to the code. This video walks through the prototype: the core mechanics,
-            combat and a general overview of the game.
-          </p>
-          <ul class="tags tags--small">
-            <li>Third-Person Action</li><li>Character Design</li><li>Gameplay</li><li>Prototype</li>
-          </ul>
-        </div>
-      </article>
-    </section>
-
-    <section class="section section--alt" id="design">
-      <div class="section__head">
-        <p class="eyebrow">Graphic Design</p>
-        <h2 class="section__title">2D &amp; Branding</h2>
-        <p class="section__sub">Logos, badges and merch designs made in Adobe Illustrator.</p>
-      </div>
-      <div class="design-grid" id="designGrid"></div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="about">
-        <div class="about__intro">
-          <p class="eyebrow">About me</p>
-          <h2 class="section__title">Hi, I'm Kerem.</h2>
-          <p>
-            I was born in Neuss, Germany, in 2004, grew up and studied in Turkey, and I'm now a
-            senior student of <strong>Animation &amp; Game Design</strong> at Eastern Mediterranean
-            University in Cyprus.
-          </p>
-          <p>
-            I've loved art, design and games since I was a kid. In high school I started joining
-            game jams, and today I focus on 3D modeling, sculpting and game design, mostly in
-            Blender, ZBrush, Substance Painter and Unreal Engine 5.
-          </p>
-          <p>
-            Outside the screen you'll find me in the mountains: I'm part of the Mountaineering &amp;
-            Nature Sports Club and I love playing music.
-          </p>
-          <p class="about__seeking">
-            <span class="dot"></span> Open to roles as <strong>3D Modeler, Animation Artist or Game Designer</strong>
-          </p>
-          <a href="assets/kerematabakim_CV.pdf" class="btn" download="Kerem_Ata_Bakim_CV.pdf">Download CV (PDF)</a>
-        </div>
-
-        <div class="about__side">
-          <h3 class="about__h">Tools</h3>
-          <ul class="tags">
-            <li>Blender</li><li>ZBrush</li><li>Substance Painter</li><li>Unreal Engine 5</li>
-            <li>Photoshop</li><li>Illustrator</li><li>Premiere Pro</li>
-          </ul>
-
-          <h3 class="about__h">Experience</h3>
-          <ol class="timeline">
-            <li>
-              <span class="timeline__date">May 2025 - Jul 2025</span>
-              <strong>Graphic &amp; Montage Design</strong>
-              <span class="timeline__place">Famagusta News Agency · Cyprus</span>
-            </li>
-            <li>
-              <span class="timeline__date">Mar 2024 - Apr 2025</span>
-              <strong>3D, Animation &amp; Game Designer (Remote)</strong>
-              <span class="timeline__place">Twin Daemons Entertainment · Estonia</span>
-              <p>In-game visuals, UI &amp; UX design, character sketches, 3D models and basic animations.</p>
-            </li>
-            <li>
-              <span class="timeline__date">Nov 2023 - Apr 2024</span>
-              <strong>Game Development Team Member</strong>
-              <span class="timeline__place">EMU Software &amp; AI Development Club · Cyprus</span>
-            </li>
-            <li>
-              <span class="timeline__date">Oct 2023 - Jul 2024</span>
-              <strong>Co-Founder &amp; Vice President</strong>
-              <span class="timeline__place">EMU RPG Club · Cyprus</span>
-            </li>
-          </ol>
-
-          <h3 class="about__h">Education</h3>
-          <ol class="timeline">
-            <li>
-              <span class="timeline__date">2022 - 2026</span>
-              <strong>Animation &amp; Game Design · 3.4 CGPA</strong>
-              <span class="timeline__place">Eastern Mediterranean University · 100% English</span>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--alt contact" id="contact">
-      <p class="eyebrow">Contact</p>
-      <h2 class="contact__title">Let's make something<br />great together.</h2>
-      <a class="contact__mail" href="mailto:kerematabakim24@gmail.com">kerematabakim24@gmail.com</a>
-      <ul class="socials">
-        <li><a href="https://www.artstation.com/kerematabakim" target="_blank" rel="noopener">ArtStation</a></li>
-        <li><a href="https://www.linkedin.com/in/kerem-ata-bakim-7a57a8245" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://kerembakim.itch.io" target="_blank" rel="noopener">itch.io</a></li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <span>© <span id="year"></span> Kerem Ata Bakim · All rights reserved. Artwork, videos and games on this site may not be reused without permission.</span>
-    <a href="#top">Back to top ↑</a>
-  </footer>
-
-  <div class="viewer" id="viewer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
-    <button class="viewer__close" id="viewerClose" aria-label="Close">✕</button>
-    <div class="viewer__stage">
-      <button class="viewer__arrow viewer__arrow--prev" id="viewerPrev" aria-label="Previous image">‹</button>
-      <figure class="viewer__figure">
-        <img id="viewerImg" alt="" />
-        <figcaption id="viewerCaption"></figcaption>
-      </figure>
-      <button class="viewer__arrow viewer__arrow--next" id="viewerNext" aria-label="Next image">›</button>
-    </div>
-    <aside class="viewer__info">
-      <h3 id="viewerTitle"></h3>
-      <p id="viewerDesc"></p>
-      <ul class="tags tags--small" id="viewerTools"></ul>
-      <div class="viewer__thumbs" id="viewerThumbs"></div>
-    </aside>
+      <div class="ticks" id="ticks"></div>
+    </main>
   </div>
 
-  <script src="js/projects.js"></script>
-  <script src="js/main.js"></script>
+  <article class="detail" id="detail" tabindex="-1" aria-labelledby="dTitle" hidden>
+    <div class="detail__side">
+      <div class="detail__text">
+        <h2 id="dTitle"></h2>
+        <p class="detail__cat" id="dCat"></p>
+        <p id="dDesc"></p>
+        <p class="detail__tools" id="dTools"></p>
+        <p class="detail__note" id="dNote"></p>
+        <ul class="detail__jump" id="dJump" aria-label="Images in this project"></ul>
+      </div>
+      <div class="detail__bar">
+        <button class="arrow" id="dPrev" aria-label="Previous project">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6" /></svg>
+        </button>
+        <button class="arrow" id="dNext" aria-label="Next project">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+        </button>
+        <button class="detail__close" id="dClose">Close</button>
+      </div>
+    </div>
+    <div class="detail__media" id="dMedia"></div>
+  </article>
+
+  <dialog class="sheet" id="indexSheet" aria-labelledby="indexTitle">
+    <div class="sheet__head"><h2 id="indexTitle">All work</h2><button data-close>Close</button></div>
+    <div class="sheet__body" id="indexBody"></div>
+  </dialog>
+
+  <dialog class="sheet" id="aboutSheet" aria-labelledby="aboutTitle">
+    <div class="sheet__head"><h2 id="aboutTitle">About</h2><button data-close>Close</button></div>
+    <div class="sheet__body">
+      <p class="lead">Hi, I'm Kerem.</p>
+      <p>
+        I was born in Neuss, Germany, in 2004, grew up and studied in Turkey, and I'm now a
+        senior student of <strong>Animation &amp; Game Design</strong> at Eastern Mediterranean
+        University in Cyprus.
+      </p>
+      <p>
+        I've loved art, design and games since I was a kid. In high school I started joining
+        game jams, and today I focus on 3D modeling, sculpting and game design, mostly in
+        Blender, ZBrush, Substance Painter and Unreal Engine 5.
+      </p>
+      <p>
+        Outside the screen you'll find me in the mountains: I'm part of the Mountaineering &amp;
+        Nature Sports Club and I love playing music.
+      </p>
+      <p class="seeking">Open to roles as <strong>3D Modeler, Animation Artist or Game Designer</strong>.</p>
+      <a href="assets/kerematabakim_CV.pdf?v=2" class="cv" download="Kerem_Ata_Bakim_CV.pdf">Download CV (PDF)</a>
+
+      <h3>Tools</h3>
+      <ul class="tools">
+        <li>Blender</li><li>ZBrush</li><li>Substance Painter</li><li>Unreal Engine 5</li>
+        <li>Photoshop</li><li>Illustrator</li><li>Premiere Pro</li>
+      </ul>
+
+      <h3>Experience</h3>
+      <ol class="jobs">
+        <li><strong>Graphic &amp; Montage Design</strong><span>May 2025 - Jul 2025</span>
+          <p>Famagusta News Agency, Cyprus</p></li>
+        <li><strong>3D, Animation &amp; Game Designer (Remote)</strong><span>Mar 2024 - Apr 2025</span>
+          <p>Twin Daemons Entertainment, Estonia. In-game visuals, UI &amp; UX design, character sketches, 3D models and basic animations.</p></li>
+        <li><strong>Game Development Team Member</strong><span>Nov 2023 - Apr 2024</span>
+          <p>EMU Software &amp; AI Development Club, Cyprus</p></li>
+        <li><strong>Co-Founder &amp; Vice President</strong><span>Oct 2023 - Jul 2024</span>
+          <p>EMU RPG Club, Cyprus</p></li>
+      </ol>
+
+      <h3>Education</h3>
+      <ol class="jobs">
+        <li><strong>Animation &amp; Game Design, 3.4 CGPA</strong><span>2022 - 2026</span>
+          <p>Eastern Mediterranean University, 100% English</p></li>
+      </ol>
+
+      <h3 id="contactHead">Contact</h3>
+      <a class="mail" href="mailto:kerematabakim24@gmail.com">kerematabakim24@gmail.com</a>
+      <p class="rights">© <span id="year"></span> Kerem Ata Bakim. All rights reserved. Artwork, videos and games on this site may not be reused without permission.</p>
+    </div>
+    <div class="sheet__foot">
+      <a href="https://www.artstation.com/kerematabakim" target="_blank" rel="noopener">ArtStation</a>
+      <a href="https://www.linkedin.com/in/kerem-ata-bakim-7a57a8245" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://kerembakim.itch.io" target="_blank" rel="noopener">itch.io</a>
+    </div>
+  </dialog>
+
+  <dialog class="zoom" id="zoom" aria-label="Full size image"><img alt="" /></dialog>
+
+  <div class="loader" id="loader" role="progressbar" aria-label="Loading"><span>0</span></div>
+
+  <noscript><p class="nojs">This portfolio needs JavaScript. You can see my work on <a href="https://www.artstation.com/kerematabakim">ArtStation</a> or write to kerematabakim24@gmail.com.</p></noscript>
+
+  <script src="js/projects.js?v=7"></script>
+  <script src="js/ring.js?v=7"></script>
+  <script src="js/main.js?v=7"></script>
 </body>
 </html>
